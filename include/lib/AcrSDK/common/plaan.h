@@ -4,12 +4,14 @@
 #include "types.h"
 #include "common.h"
 
-#define FCV_LINEAR_SHORT  0x11
+#define FCV_DUMMY_SHORT 0x10
+#define FCV_LINEAR_SHORT 0x11
 #define FCV_HERMITE_SHORT 0x12
 #define FCV_COMPLEX_SHORT 0x13
-#define FCV_LINEAR        0x21
-#define FCV_HERMITE       0x22
-#define FCV_COMPLEX       0x23
+#define FCV_DUMMY 0x20
+#define FCV_LINEAR 0x21
+#define FCV_HERMITE 0x22
+#define FCV_COMPLEX 0x23
 
 #define ANIM_TARGET_SCALE_X     0
 #define ANIM_TARGET_SCALE_Y     1
@@ -33,44 +35,65 @@
 
 
 typedef struct{
-    f32 time;
     f32 value;
+    f32 time;
 } FCV_DATA_LINEAR;
 
 typedef struct{
-    f32 time;
     f32 value;
+    f32 time;
     f32 handle_l;
     f32 handle_r;
 } FCV_DATA_HERMITE;
 
 typedef struct{
     s32 type; //linear or hermite
-    f32 time;
     f32 value;
+    f32 time;
     f32 handle_l;
     f32 handle_r;
 } FCV_DATA_COMPLEX;
 
 typedef struct{
-    u16 time;
-    u16 value;
+    s16 value;
+    s16 time;
 } FCV_DATA_LINEAR_SHORT;
 
 typedef struct{
-    u16 time;
-    u16 value;
-    u16 handle_l;
-    u16 handle_r;
+    s16 value;
+    s16 time;
+    s16 handle_l;
+    s16 handle_r;
 } FCV_DATA_HERMITE_SHORT;
 
 typedef struct{
     s32 type;
-    u16 time;
+    s16 value;
+    s16 time;
+    s16 handle_l;
+    s16 handle_r;
+} FCV_DATA_COMPLEX_SHORT;
+
+
+typedef struct{
     u16 value;
+    u16 time;
+} FCV_DATA_LINEAR_SHORT_FILE;
+
+typedef struct{
+    u16 value;
+    u16 time;
     u16 handle_l;
     u16 handle_r;
-} FCV_DATA_COMPLEX_SHORT;
+} FCV_DATA_HERMITE_SHORT_FILE;
+
+typedef struct{
+    s32 type;
+    u16 value;
+    u16 time;
+    u16 handle_l;
+    u16 handle_r;
+} FCV_DATA_COMPLEX_SHORT_FILE;
 
 typedef struct{
 	u8 fcv_format; //see FCV_ defines
